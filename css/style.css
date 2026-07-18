@@ -1,0 +1,640 @@
+/* css/style.css */
+/* สไตล์หลักของระบบ FOOQ - โทนสีเขียวเข้ม ตามดีไซน์ต้นแบบ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Prompt', 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 24px 0 60px;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 300px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* ส่วนหัวสีเขียว โค้งด้านล่าง */
+.app-header {
+    background-color: #3c6e47;
+    padding: 55px 20px 45px;
+    text-align: center;
+    border-radius: 0 0 40px 40px;
+}
+
+.app-header h1 {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* กล่องฟอร์ม */
+.form-box {
+    padding: 30px 24px 24px;
+}
+
+.form-box h2 {
+    text-align: center;
+    color: #222;
+    font-size: 19px;
+    margin-bottom: 22px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    background-color: #f0f0f0;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #333;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #3c6e47;
+    background-color: #ffffff;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    background-color: #3c6e47;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease-in-out;
+}
+
+.btn-primary:hover {
+    background-color: #305a3a;
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 13px;
+    color: #555;
+}
+
+.form-footer a {
+    color: #3c6e47;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.form-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ข้อความแจ้งเตือน (ผิดพลาด/สำเร็จ) */
+.alert {
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.alert-error {
+    background-color: #fdecea;
+    color: #c0392b;
+    border: 1px solid #f5c6cb;
+}
+
+.alert-success {
+    background-color: #e9f7ef;
+    color: #1e7e34;
+    border: 1px solid #c3e6cb;
+}
+
+/* หน้า Dashboard หลังล็อกอิน */
+.dashboard-box {
+    padding: 30px 24px;
+    text-align: center;
+}
+
+.dashboard-box p {
+    margin: 14px 0 22px;
+    color: #444;
+    font-size: 15px;
+}
+
+.btn-logout {
+    display: inline-block;
+    padding: 10px 26px;
+    background-color: #c0392b;
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ===================== หน้าร้าน (Shop Home) ===================== */
+
+.shop-container {
+    width: 100%;
+    max-width: 360px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* หัวเว็บ: โลโก้ + ไอคอน + ที่ตั้งร้าน + ช่องค้นหา */
+.shop-header {
+    background-color: #3c6e47;
+    color: #ffffff;
+    padding: 18px 18px 26px;
+    border-radius: 0 0 26px 26px;
+}
+
+.shop-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.shop-logo {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.shop-icons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.icon-btn {
+    position: relative;
+    display: flex;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.icon-badge {
+    position: absolute;
+    top: -6px;
+    right: -7px;
+    background-color: #e74c3c;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.shop-location {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #e9f2ec;
+    margin-bottom: 14px;
+}
+
+.search-bar {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-bar svg {
+    color: #999;
+    flex-shrink: 0;
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    background: transparent;
+    flex: 1;
+    font-size: 13px;
+    color: #333;
+}
+
+/* เนื้อหาหน้าร้าน */
+.shop-body {
+    padding: 20px 18px 26px;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1f2a22;
+    margin-bottom: 12px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.section-header .section-title {
+    margin-bottom: 0;
+}
+
+.section-header a {
+    font-size: 12px;
+    color: #888;
+    text-decoration: none;
+}
+
+/* แบนเนอร์โปรโมชัน */
+.promo-banner {
+    position: relative;
+    background: linear-gradient(120deg, #274a30, #3c6e47);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    min-height: 118px;
+    margin-bottom: 28px;
+    color: #ffffff;
+}
+
+.promo-text {
+    padding: 14px 16px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.promo-title {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.promo-sub {
+    font-size: 11px;
+    opacity: 0.85;
+    margin-top: 2px;
+}
+
+.promo-big {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.promo-note {
+    font-size: 9px;
+    opacity: 0.65;
+    margin: 4px 0 10px;
+}
+
+.promo-btn {
+    background-color: #c0392b;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 7px 16px;
+    border-radius: 20px;
+    display: inline-block;
+    width: fit-content;
+    text-decoration: none;
+}
+
+.promo-photo {
+    flex: 1;
+    background: linear-gradient(160deg, #f0d9b5 0%, #e3b98f 45%, #a8d5c8 45%, #5c8f77 100%);
+}
+
+/* หมวดหมู่ */
+.categories {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.category-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 30%;
+    text-decoration: none;
+}
+
+.category-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background-color: #f2f2f2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.category-item span {
+    font-size: 12px;
+    color: #333;
+}
+
+/* เมนู / รายการสินค้า */
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.menu-card {
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #fff;
+}
+
+.menu-card-img {
+    height: 72px;
+    background: linear-gradient(to bottom, #bfe3f7 58%, #8fce7e 58%);
+}
+
+.menu-card-body {
+    padding: 10px 10px 12px;
+}
+
+.menu-card-name {
+    font-size: 11px;
+    color: #aaa;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.menu-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu-card-price {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1f2a22;
+}
+
+.menu-add-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: #c0392b;
+    color: #fff;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* ===================== หน้าย่อยทั่วไป (เมนู/หมวดหมู่/ค้นหา/ตะกร้า/แจ้งเตือน/โปรไฟล์) ===================== */
+
+.page-title-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.back-link {
+    color: #333;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.page-title-bar h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1f2a22;
+}
+
+.empty-state {
+    text-align: center;
+    color: #999;
+    font-size: 13px;
+    padding: 50px 10px;
+}
+
+/* ตะกร้าสินค้า */
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.cart-item-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    background: linear-gradient(to bottom, #bfe3f7 58%, #8fce7e 58%);
+}
+
+.cart-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-item-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cart-item-price {
+    font-size: 12px;
+    color: #888;
+}
+
+.qty-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.qty-form {
+    display: inline-flex;
+}
+
+.qty-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid #ddd;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    color: #333;
+}
+
+.qty-value {
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 14px;
+    text-align: center;
+}
+
+.remove-form {
+    margin-left: 4px;
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: #c0392b;
+    font-size: 11px;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+}
+
+.cart-summary {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 2px solid #f0f0f0;
+}
+
+.cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1f2a22;
+    margin-bottom: 16px;
+}
+
+/* แจ้งเตือน */
+.notif-item {
+    display: flex;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f2f2f2;
+}
+
+.notif-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #eef5f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.notif-text .notif-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #222;
+}
+
+.notif-text .notif-body {
+    font-size: 12px;
+    color: #777;
+    margin-top: 2px;
+}
+
+.notif-text .notif-time {
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 4px;
+}
+
+/* โปรไฟล์ */
+.profile-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: #3c6e47;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0 auto 14px;
+}
+
+.profile-name {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1f2a22;
+    margin-bottom: 4px;
+}
+
+.profile-meta {
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 26px;
+}
+
+.profile-actions {
+    display: flex;
+    justify-content: center;
+}
+
+/* ผลการค้นหา: กล่องแสดงคำค้นหา */
+.search-info {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 14px;
+}
