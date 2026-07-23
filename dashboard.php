@@ -16,11 +16,21 @@ $cartCount = get_cart_count($conn, $userId);
 // หมวดหมู่ทั้งหมด
 $categories = $conn->query("SELECT id, name, icon FROM categories ORDER BY id")->fetch_all(MYSQLI_ASSOC);
 
-// รายการโปรโมชันเด่น (แสดงในแบนเนอร์)
-$featured = $conn->query("SELECT id, name, price FROM menu_items WHERE is_featured = 1 LIMIT 1")->fetch_assoc();
+// รายการโปรโมชันเด่น (แสดงในแบนเนอร์) - ต้องอนุมัติแล้วเท่านั้น และถ้าเป็นของร้านค้า ร้านต้องอนุมัติด้วย
+$featured = $conn->query(
+    "SELECT mi.id, mi.name, mi.price FROM menu_items mi
+     LEFT JOIN shops s ON mi.shop_id = s.id
+     WHERE mi.is_featured = 1 AND mi.status = 'approved' AND (mi.shop_id IS NULL OR s.status = 'approved')
+     LIMIT 1"
+)->fetch_assoc();
 
 // เมนูตัวอย่างในหน้าแรก (4 รายการแรก) ที่เหลือกด "ทั้งหมด" เพื่อดูต่อได้
-$menuItems = $conn->query("SELECT id, name, price FROM menu_items ORDER BY id LIMIT 4")->fetch_all(MYSQLI_ASSOC);
+$menuItems = $conn->query(
+    "SELECT mi.id, mi.name, mi.price, s.name AS shop_name FROM menu_items mi
+     LEFT JOIN shops s ON mi.shop_id = s.id
+     WHERE mi.status = 'approved' AND (mi.shop_id IS NULL OR s.status = 'approved')
+     ORDER BY mi.id LIMIT 4"
+)->fetch_all(MYSQLI_ASSOC);
 ?>
 <!DOCTYPE html>
 <html lang="th">

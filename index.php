@@ -3,9 +3,15 @@
 // หน้าเข้าสู่ระบบ (หน้าแรกของเว็บ)
 require_once "config.php";
 
-// ถ้าล็อกอินอยู่แล้ว ให้เด้งไปหน้า dashboard
+// ถ้าล็อกอินอยู่แล้ว ให้เด้งไปหน้าที่เหมาะกับบทบาทของผู้ใช้
 if (isset($_SESSION["user_id"])) {
-    header("Location: dashboard.php");
+    if (($_SESSION["role"] ?? "") === "admin") {
+        header("Location: admin/dashboard.php");
+    } elseif (($_SESSION["role"] ?? "") === "vendor") {
+        header("Location: vendor/dashboard.php");
+    } else {
+        header("Location: dashboard.php");
+    }
     exit();
 }
 
@@ -63,6 +69,9 @@ if (isset($_SESSION["login_success"])) {
 
             <div class="form-footer">
                 ยังไม่มีบัญชี? <a href="register.php">สมัครสมาชิก</a>
+            </div>
+            <div class="form-footer" style="margin-top:6px;">
+                เป็นแม่ค้า/พ่อค้า? <a href="register_vendor.php">สมัครเป็นร้านค้า</a>
             </div>
         </div>
     </div>

@@ -20,7 +20,12 @@ if (!$category) {
     exit();
 }
 
-$stmt = $conn->prepare("SELECT id, name, price FROM menu_items WHERE category_id = ? ORDER BY id");
+$stmt = $conn->prepare(
+    "SELECT mi.id, mi.name, mi.price, s.name AS shop_name FROM menu_items mi
+     LEFT JOIN shops s ON mi.shop_id = s.id
+     WHERE mi.category_id = ? AND mi.status = 'approved' AND (mi.shop_id IS NULL OR s.status = 'approved')
+     ORDER BY mi.id"
+);
 $stmt->bind_param("i", $categoryId);
 $stmt->execute();
 $items = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);

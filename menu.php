@@ -8,7 +8,12 @@ if (!isset($_SESSION["user_id"])) {
     exit();
 }
 
-$items = $conn->query("SELECT id, name, price FROM menu_items ORDER BY id")->fetch_all(MYSQLI_ASSOC);
+$items = $conn->query(
+    "SELECT mi.id, mi.name, mi.price, s.name AS shop_name FROM menu_items mi
+     LEFT JOIN shops s ON mi.shop_id = s.id
+     WHERE mi.status = 'approved' AND (mi.shop_id IS NULL OR s.status = 'approved')
+     ORDER BY mi.id"
+)->fetch_all(MYSQLI_ASSOC);
 ?>
 <!DOCTYPE html>
 <html lang="th">

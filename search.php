@@ -12,7 +12,12 @@ $keyword = trim($_GET["q"] ?? "");
 $items = [];
 
 if ($keyword !== "") {
-    $stmt = $conn->prepare("SELECT id, name, price FROM menu_items WHERE name LIKE ? ORDER BY id");
+    $stmt = $conn->prepare(
+        "SELECT mi.id, mi.name, mi.price, s.name AS shop_name FROM menu_items mi
+         LEFT JOIN shops s ON mi.shop_id = s.id
+         WHERE mi.name LIKE ? AND mi.status = 'approved' AND (mi.shop_id IS NULL OR s.status = 'approved')
+         ORDER BY mi.id"
+    );
     $likeKeyword = "%" . $keyword . "%";
     $stmt->bind_param("s", $likeKeyword);
     $stmt->execute();
